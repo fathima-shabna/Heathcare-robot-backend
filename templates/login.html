@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Healthcare Robot — Admin Login</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #0b1020;
+      --bg-2: #151827;
+      --card: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.06);
+      --accent-1: #7c3aed;
+      --accent-2: #4f46e5;
+      --muted: rgba(255,255,255,0.7);
+      --success: #16a34a;
+      --danger: #ef4444;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 10%),
+                  linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color: #fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card {
+      width:100%;
+      max-width:980px;
+      border-radius:18px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 12px 40px rgba(2,6,23,0.6), 0 2px 6px rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px) saturate(120%);
+      overflow:hidden;
+    }
+
+    .hero {
+      padding:48px;
+      background: linear-gradient(180deg, rgba(79,70,229,0.06), rgba(124,58,237,0.03));
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:18px;
+    }
+
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:6px;
+    }
+
+    .logo .mark{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      box-shadow: 0 6px 22px rgba(79,70,229,0.18), inset 0 1px 0 rgba(255,255,255,0.08);
+      flex:0 0 56px;
+    }
+
+    .logo h1{
+      font-size:20px;
+      margin:0;
+      font-weight:600;
+      color:#fff;
+    }
+
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      max-width:44ch;
+      line-height:1.5;
+    }
+
+    .illustration{
+      margin-top:auto;
+      opacity:0.95;
+      display:flex;
+      justify-content:flex-start;
+    }
+
+    .form-wrap{
+      padding:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    form.login-form{
+      width:100%;
+      max-width:360px;
+    }
+
+    .title {
+      font-weight:600;
+      font-size:22px;
+      margin:6px 0 18px;
+      color:#fff;
+    }
+
+    .subtitle {
+      color:var(--muted);
+      margin:0 0 20px;
+      font-size:13px;
+    }
+
+    .field {
+      position:relative;
+      margin-bottom:14px;
+    }
+
+    input[type="text"],
+    input[type="password"]{
+      width:100%;
+      padding:14px;
+      border-radius:10px;
+      border:1px solid transparent;
+      background:var(--card);
+      color:#fff;
+      outline:none;
+      font-size:15px;
+    }
+
+    input::placeholder{ color: rgba(255,255,255,0.35) }
+
+    .row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:6px;
+      margin-bottom:6px;
+    }
+
+    .remember {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .btn {
+      width:100%;
+      background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      border:none;
+      color:white;
+      padding:12px 16px;
+      border-radius:12px;
+      font-weight:600;
+      font-size:15px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+
+    .helper {
+      margin-top:14px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .helper a {
+      color: #e9d5ff;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    @media (max-width:860px){
+      .card{ grid-template-columns: 1fr; border-radius:14px; }
+      .hero{ display:none; }
+      .form-wrap{ padding:28px 18px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <main class="card" role="main" aria-labelledby="login-title">
+    <!-- Left: brand / hero -->
+    <section class="hero">
+      <div class="logo">
+        <div class="mark">
+          <!-- health cross icon -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2v20M2 12h20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Healthcare Robot</h1>
+          <div style="color:var(--muted); font-size:13px;">AI + ML powered care assistant</div>
+        </div>
+      </div>
+
+      <p>Login to the admin module to manage patients, upload medical reports, add medicines, and monitor AI-assisted health predictions and diet plans.</p>
+
+      <div class="illustration">
+        <svg width="220" viewBox="0 0 400 100" preserveAspectRatio="none" style="opacity:.12">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>
+          <path d="M0 80 C 50 20, 150 20, 200 80 C 250 140, 350 140, 400 80 L 400 100 L 0 100 Z" fill="url(#g)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Right: login form -->
+    <aside class="form-wrap">
+      <form class="login-form" method="post">
+        {% csrf_token %}
+        <!-- {% csrf_token %} if using Django -->
+        <div>
+          <div class="title" id="login-title">Admin Login</div>
+          <div class="subtitle">Sign in to access the healthcare robot admin dashboard</div>
+        </div>
+
+        <!-- username -->
+        <div class="field">
+          <input id="username" name="username" type="text" placeholder="Username or email" required>
+        </div>
+
+        <!-- password -->
+        <div class="field">
+          <input id="password" name="password" type="password" placeholder="Password" required>
+        </div>
+
+        <!-- <div class="row">
+          <label class="remember">
+            <input type="checkbox" name="remember" style="accent-color:var(--accent-1)"/>
+            Remember me
+          </label>
+          <a href="/forgot-password" style="color:var(--muted); font-size:13px; text-decoration:none;">Forgot?</a>
+        </div> -->
+
+        <button class="btn" type="submit">Sign in</button>
+
+        <div class="helper">
+          New admin? <a href="/register">Create account</a>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+</body>
+</html>

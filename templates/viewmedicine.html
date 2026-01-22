@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Medicines — Healthcare Robot</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1:#0b1020; --bg-2:#151827; --card-bg:#1f1b2e;
+  --accent:#7c3aed; --accent-hover:#9c6fff;
+  --danger:#ef4444; --muted:rgba(255,255,255,0.7);
+}
+*{box-sizing:border-box;}
+body{ margin:0; font-family:"Poppins",sans-serif; background:linear-gradient(180deg,var(--bg-1),var(--bg-2)); color:#fff; }
+header{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 24px; border-bottom:1px solid rgba(255,255,255,0.1);
+}
+header h1{ font-size:24px; margin:0; }
+header button{
+  padding:10px 18px; border:none; border-radius:8px;
+  background:var(--accent); color:#fff; font-weight:600; cursor:pointer;
+}
+header button:hover{ background:var(--accent-hover); }
+
+main{
+  padding:24px; display:flex; flex-direction:column; gap:20px;
+}
+.medicine-card{
+  background:var(--card-bg); border-radius:14px; padding:16px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.4);
+  display:flex; gap:16px; align-items:flex-start;
+}
+.medicine-card img{
+  width:140px; height:140px; object-fit:cover;
+  border-radius:12px;
+}
+.medicine-info{
+  flex:1; display:flex; flex-direction:column; justify-content:space-between;
+}
+.medicine-info h2{ margin:0 0 8px; font-size:20px; }
+.medicine-info p{ margin:3px 0; font-size:14px; color:var(--muted); }
+
+.card-actions{
+  display:flex; gap:10px; margin-top:10px;
+}
+.card-actions button{
+  flex:0 0 auto; padding:8px 14px; border:none; border-radius:8px;
+  font-weight:600; cursor:pointer; font-size:14px;
+}
+.edit{ background:var(--accent); color:#fff; }
+.edit:hover{ background:var(--accent-hover); }
+.delete{ background:var(--danger); color:#fff; }
+.delete:hover{ opacity:0.9; }
+
+.empty-state{
+  text-align:center; margin-top:60px; color:var(--muted);
+}
+.empty-state button{
+  margin-top:16px; padding:12px 20px; border:none; border-radius:10px;
+  background:var(--accent); color:#fff; font-weight:600; cursor:pointer;
+}
+.empty-state button:hover{ background:var(--accent-hover); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Medicines</h1>
+  <button onclick="window.location.href='medicine-add.html'">Add Medicine</button>
+</header>
+<main>
+  <!-- Example medicine card -->
+  <div class="medicine-card">
+    <img src="https://via.placeholder.com/150" alt="Medicine">
+    <div class="medicine-info">
+      <div>
+        <h2>Paracetamol</h2>
+        <p><strong>Dosage:</strong> 500mg</p>
+        <p><strong>Manufacturer:</strong> ABC Pharma</p>
+        <p><strong>Expiry:</strong> 2026-05-10</p>
+        <p><strong>Stock:</strong> 120</p>
+        <p><strong>Remarks:</strong> Common pain reliever</p>
+      </div>
+      <div class="card-actions">
+        <button class="edit" onclick="window.location.href='medicine-edit.html'">Edit</button>
+        <button class="delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty state example -->
+  <!--
+  <div class="empty-state">
+    <h2>No medicines available</h2>
+    <p>Click below to add a new medicine</p>
+    <button onclick="window.location.href='medicine-add.html'">Add Medicine</button>
+  </div>
+  -->
+</main>
+</body>
+</html>

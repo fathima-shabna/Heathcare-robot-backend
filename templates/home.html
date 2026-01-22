@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Healthcare Robot — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1: #0b1020;
+  --bg-2: #151827;
+  --card: rgba(255,255,255,0.04);
+  --accent-1: #7c3aed;
+  --accent-2: #4f46e5;
+  --muted: rgba(255,255,255,0.7);
+}
+
+*{box-sizing:border-box;}
+html, body{height:100%; margin:0; font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+
+body{
+  display:flex;
+  flex-direction:column;
+  background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  padding:24px;
+  color:#fff;
+  min-height:100vh;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  margin-bottom:32px;
+}
+
+header h1{
+  font-size:28px;
+  font-weight:600;
+}
+
+header button{
+  padding:10px 18px;
+  border:none;
+  border-radius:8px;
+  background:var(--accent-1);
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:32px;
+  justify-items:center;
+  width:100%;
+  flex-grow:1;
+  align-content: start; 
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:18px;
+  padding:28px; 
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:16px;
+  backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 12px 40px rgba(2,6,23,0.6), 0 2px 6px rgba(0,0,0,0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(2,6,23,0.7), 0 4px 12px rgba(0,0,0,0.6);
+}
+
+.card h2{
+  font-size:20px;
+  font-weight:600;
+  margin:0;
+}
+
+.card p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+.card svg{
+  width:48px;
+  height:48px;
+  fill: var(--accent-1);
+}
+
+@media (max-width:860px){
+  body{padding:16px;}
+  header h1{font-size:22px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Healthcare Robot — Admin Dashboard</h1>
+  <button>Logout</button>
+</header>
+
+<section class="dashboard">
+  <div class="card" onclick="window.location.href='/alert'">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2L15 8H9L12 2ZM4 10H20V20H4V10Z"/>
+    </svg>
+    <h2>Send Alert</h2>
+    <p>Send instant notifications or alerts to patients.</p>
+  </div>
+
+  <div class="card" onclick="window.location.href='/viewpatient'">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+    </svg>
+    <h2>Patients</h2>
+    <p>Add, edit or view patient records.</p>
+  </div>
+
+  <div class="card" onclick="window.location.href='/viewmedicine'">
+    <svg viewBox="0 0 24 24">
+      <path d="M21 3H3v18h18V3zm-9 16h-2v-6h2v6zm0-8h-2V7h2v4z"/>
+    </svg>
+    <h2>Medicines</h2>
+    <p>Add, edit or remove medicines in inventory.</p>
+  </div>
+
+  <div class="card" onclick="window.location.href='/fileupload'">
+    <svg viewBox="0 0 24 24">
+      <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/>
+    </svg>
+    <h2>Reports</h2>
+    <p>Upload or delete patient report files securely.</p>
+  </div>
+</section>
+
+</body>
+</html>
